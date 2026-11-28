@@ -1,0 +1,275 @@
+{
+  "info": {
+    "_postman_id": "cbb9d0fd-2898-4d8b-86f6-5499d3167a94",
+    "name": "TP Final - Ecosistema FinTech",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8571464"
+  },
+  "item": [
+    {
+      "name": "01 - Config Server",
+      "item": [
+        {
+          "name": "Consultar configuracion de clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{configUrl}}/customer-service/default",
+              "host": [
+                "{{configUrl}}"
+              ],
+              "path": [
+                "customer-service",
+                "default"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar configuracion de productos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{configUrl}}/product-service/default",
+              "host": [
+                "{{configUrl}}"
+              ],
+              "path": [
+                "product-service",
+                "default"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Product Service",
+      "item": [
+        {
+          "name": "Crear producto",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"type\": \"CUENTA\",\r\n  \"description\": \"Caja de ahorro en pesos\",\r\n  \"customerId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{productUrl}}/products",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar productos por cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/products/customer/{{customerId}}",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "products",
+                "customer",
+                "{{customerId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Customer Service",
+      "item": [
+        {
+          "name": "Crear cliente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Ignacio Arce\",\r\n  \"document\": \"30123456\",\r\n  \"email\": \"nacho@example.com\",\r\n  \"balance\": 1000.00\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{customerUrl}}/customers",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/customers/{{customerId}}",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "customers",
+                "{{customerId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Ignacio Arce\",\r\n  \"document\": \"30123456\",\r\n  \"email\": \"nacho@example.com\",\r\n  \"balance\": 1500.00\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{customerUrl}}/customers/{{customerId}}",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "customers",
+                "{{customerId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar cliente inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/customers/999999",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "customers",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Integracion Feign",
+      "item": [
+        {
+          "name": "Consultar productos desde clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/customers/{{customerId}}/products",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "customers",
+                "{{customerId}}",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar productos de cliente inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/customers/999999/products",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "customers",
+                "999999",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar productos con servicio caido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/customers/{{customerId}}/products",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "customers",
+                "{{customerId}}",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "configUrl",
+      "value": ""
+    },
+    {
+      "key": "productUrl",
+      "value": ""
+    },
+    {
+      "key": "customerUrl",
+      "value": ""
+    },
+    {
+      "key": "customerId",
+      "value": ""
+    }
+  ]
+}
