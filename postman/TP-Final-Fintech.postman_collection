@@ -102,6 +102,17 @@
       "item": [
         {
           "name": "Crear cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cliente creado correctamente\", function () {\r\n    pm.response.to.have.status(201);\r\n\r\n    const customer = pm.response.json();\r\n    pm.expect(customer.id).to.be.a(\"number\");\r\n\r\n    pm.collectionVariables.set(\"customerId\", String(customer.id));\r\n});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [],
